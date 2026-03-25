@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - TournamentPro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="logo">Tournament<span class="highlight">Pro</span> Admin</a>
+            <button id="logoutBtn" class="btn btn-transparent">Logout</button>
+        </div>
+    </header>
+
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#" class="nav-link active" data-target="dashboard">Dashboard</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-target="teams">Manage Teams</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-target="matches">Manage Matches</a></li>
+            </ul>
+        </aside>
+
+        <main class="admin-content">
+            <!-- Dashboard Overview -->
+            <section id="dashboard" class="content-section">
+                <div class="admin-header">
+                    <h2>Admin Overview</h2>
+                </div>
+                <div class="match-grid">
+                    <div class="match-card text-center">
+                        <h3 class="team-score" id="totalTeams">0</h3>
+                        <p class="text-muted mt-4">Total Teams</p>
+                    </div>
+                    <div class="match-card text-center">
+                        <h3 class="team-score" id="totalMatches">0</h3>
+                        <p class="text-muted mt-4">Total Matches</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teams Management -->
+            <section id="teams" class="content-section hidden">
+                <div class="admin-header">
+                    <h2>Teams List</h2>
+                    <button class="btn btn-primary" onclick="openModal('teamModal')">Add New Team</button>
+                </div>
+                <div class="table-container">
+                    <table id="teamsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Team Name</th>
+                                <th>Captain</th>
+                                <th>Created At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Matches Management -->
+            <section id="matches" class="content-section hidden">
+                <div class="admin-header">
+                    <h2>Schedule & Matches List</h2>
+                    <button class="btn btn-primary" onclick="openModal('matchModal')">Schedule Match</button>
+                </div>
+                <div class="table-container">
+                    <table id="matchesTable">
+                        <thead>
+                            <tr>
+                                <th>Match details</th>
+                                <th>Score</th>
+                                <th>Venue</th>
+                                <th>Date/Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Team Modal -->
+    <div id="teamModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="teamModalTitle">Add/Edit Team</h3>
+                <button class="close-btn" onclick="closeModal('teamModal')">&times;</button>
+            </div>
+            <form id="teamForm">
+                <input type="hidden" id="teamId">
+                <div class="form-group">
+                    <label class="form-label">Team Name</label>
+                    <input type="text" id="teamName" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary mt-4" style="width: 100%;">Save Team</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Match Modal -->
+    <div id="matchModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="matchModalTitle">Schedule Match / Update Score</h3>
+                <button class="close-btn" onclick="closeModal('matchModal')">&times;</button>
+            </div>
+            <form id="matchForm">
+                <input type="hidden" id="matchId">
+                <div class="d-flex gap-2" style="margin-bottom: 1.5rem;">
+                    <div style="flex:1;">
+                        <label class="form-label">Team 1</label>
+                        <select id="team1Select" class="form-control" required></select>
+                    </div>
+                    <div style="flex:1;">
+                        <label class="form-label">Team 2</label>
+                        <select id="team2Select" class="form-control" required></select>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2" style="margin-bottom: 1.5rem;">
+                    <div style="flex:1;">
+                        <label class="form-label">Team 1 Score</label>
+                        <input type="number" id="team1Score" class="form-control" value="0" min="0">
+                    </div>
+                    <div style="flex:1;">
+                        <label class="form-label">Team 2 Score</label>
+                        <input type="number" id="team2Score" class="form-control" value="0" min="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Match Status</label>
+                    <select id="matchStatus" class="form-control">
+                        <option value="Upcoming">Upcoming</option>
+                        <option value="Live">Live</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Venue</label>
+                    <input type="text" id="matchVenue" class="form-control">
+                </div>
+
+                <div class="d-flex gap-2">
+                    <div class="form-group" style="flex:1;">
+                        <label class="form-label">Date</label>
+                        <input type="date" id="matchDate" class="form-control">
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label class="form-label">Time</label>
+                        <input type="time" id="matchTime" class="form-control">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Save Match</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

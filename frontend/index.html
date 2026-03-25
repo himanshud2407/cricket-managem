@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Tournament Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <h1 class="logo">Tournament<span class="highlight">Pro</span></h1>
+            <div class="auth-btns" id="authNav">
+                <a href="login.html?role=user" class="btn btn-transparent" id="userLoginBtn">User Login</a>
+                <a href="login.html?role=admin" class="btn btn-primary" id="adminLoginBtn">Admin Login</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <h2>Welcome to the Ultimate Cricket Experience</h2>
+            <p>Catch the latest live scores, upcoming schedules, and recent match results from the premier tournament.</p>
+            <div class="mt-4" id="heroBtns">
+                <a href="login.html?role=user" class="btn btn-primary btn-large">Join a Team</a>
+                <a href="#liveMatches" class="btn btn-transparent btn-large">View Matches</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Stats Section (Only for logged-in users) -->
+    <div id="userStatsSection" class="container dashboard-section hidden">
+        <div class="section-title">
+            <i class="fas fa-chart-bar"></i> My Team Statistics: <span id="userTeamName" style="color: var(--primary); margin-left: 0.5rem;"></span>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="statsMatches">0</div>
+                <div class="stat-label">Matches Played</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statsRuns">0</div>
+                <div class="stat-label">Total Runs Scored</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statsWins" style="color: var(--success);">0</div>
+                <div class="stat-label">Wins</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statsLosses" style="color: var(--danger);">0</div>
+                <div class="stat-label">Losses</div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="dashboard-section">
+            <h2 class="section-title"><span class="live-dot"></span> Live Matches</h2>
+            <div id="liveMatches" class="match-grid">
+                <!-- Live matches will be populated here by JS -->
+                <p class="empty-state">No live matches currently.</p>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2 class="section-title">Upcoming Matches</h2>
+            <div id="upcomingMatches" class="match-grid">
+                <!-- Upcoming matches will be populated here by JS -->
+                <p class="empty-state">No upcoming matches scheduled.</p>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2 class="section-title">Completed Matches</h2>
+            <div id="completedMatches" class="match-grid">
+                <!-- Completed matches will be populated here by JS -->
+                <p class="empty-state">No completed matches yet.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
